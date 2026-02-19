@@ -14,23 +14,18 @@
       padding: 0;
     }
 
-    html, body {
-      height: 100%;
-    }
-
     body {
       background-color: #f9b8c0;
       font-family: 'Nunito', 'Arial Rounded MT Bold', sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       min-height: 100vh;
-      padding: 24px 20px;
+      padding: 48px 20px 24px;
       text-align: center;
     }
 
-    /* ── Logo ── */
     .logo {
       font-size: clamp(52px, 14vw, 80px);
       font-weight: 900;
@@ -38,10 +33,8 @@
       letter-spacing: -2px;
       line-height: 1;
       margin-bottom: 20px;
-      /* Crumbl uses a custom rounded sans – Nunito Black is the closest web-safe match */
     }
 
-    /* ── Subtitle ── */
     .subtitle {
       font-size: clamp(16px, 4.5vw, 22px);
       font-weight: 700;
@@ -50,7 +43,6 @@
       max-width: 480px;
     }
 
-    /* ── Steps ── */
     .steps {
       list-style: none;
       margin-bottom: clamp(28px, 7vw, 52px);
@@ -63,11 +55,6 @@
       line-height: 1.55;
     }
 
-    /* ── CTA Button ── */
-    .btn-wrap {
-      margin-bottom: 20px;
-    }
-
     .btn {
       display: inline-block;
       background-color: #1a1a1a;
@@ -77,9 +64,8 @@
       font-weight: 700;
       padding: 14px 52px;
       border-radius: 8px;
-      border: none;
-      cursor: pointer;
       text-decoration: none;
+      margin-bottom: 20px;
       transition: opacity 0.2s ease, transform 0.15s ease;
       -webkit-tap-highlight-color: transparent;
     }
@@ -94,7 +80,6 @@
       transform: translateY(0);
     }
 
-    /* ── Availability note ── */
     .availability {
       font-size: clamp(11px, 3vw, 13px);
       font-weight: 700;
@@ -107,40 +92,22 @@
       font-weight: 400;
     }
 
-    /* ── Mobile: keep button visible without scroll ── */
     @media (max-height: 650px) {
-      body {
-        justify-content: flex-start;
-        padding-top: 16px;
-      }
-      .logo {
-        font-size: 44px;
-        margin-bottom: 10px;
-      }
-      .subtitle {
-        margin-bottom: 12px;
-        font-size: 15px;
-      }
-      .steps li {
-        font-size: 16px;
-        line-height: 1.4;
-      }
-      .steps {
-        margin-bottom: 16px;
-      }
+      body { padding-top: 16px; }
+      .logo { font-size: 44px; margin-bottom: 10px; }
+      .subtitle { margin-bottom: 12px; font-size: 15px; }
+      .steps { margin-bottom: 16px; }
+      .steps li { font-size: 16px; line-height: 1.4; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Logo -->
   <div class="logo">crumbl</div>
 
-  <!-- Headline -->
   <p class="subtitle">Click Below to Claim Your $100 Gift Card</p>
 
-  <!-- Steps -->
-  <ol class="steps" aria-label="How to claim your gift card">
+  <ol class="steps">
     <li>1. Click the link below</li>
     <li>2. Enter your email &amp; basic info</li>
     <li>3. Complete the survey</li>
@@ -148,28 +115,12 @@
     <li>5. Receive your gift card</li>
   </ol>
 
-  <!-- CTA -->
-  <div class="btn-wrap">
-    <a href="#" class="btn" role="button" onclick="handleSignUp(event)">Sign Up</a>
-  </div>
+  <a href="https://gloffers.org/aff_c?offer_id=715&aff_id=32473" class="btn">Sign Up</a>
 
-  <!-- Availability -->
   <p class="availability">
     <strong>Available In:</strong>
     <span>United States, United Kingdom, Australia, Canada</span>
   </p>
 
-  <script>
-    function handleSignUp(e) {
-      e.preventDefault();
-      // Replace this URL with your actual sign-up / offer link
-      const signUpUrl = '#';
-      if (signUpUrl !== '#') {
-        window.location.href = signUpUrl;
-      } else {
-        alert('Sign-up link not yet configured. Replace the href in the <a> tag with your target URL.');
-      }
-    }
-  </script>
 </body>
 </html>
