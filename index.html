@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crumbl – Claim Your $100 Gift Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      background-color: #f9b8c0;
+      font-family: 'Nunito', 'Arial Rounded MT Bold', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    /* ── Logo ── */
+    .logo {
+      font-size: clamp(52px, 14vw, 80px);
+      font-weight: 900;
+      color: #1a1a1a;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 20px;
+      /* Crumbl uses a custom rounded sans – Nunito Black is the closest web-safe match */
+    }
+
+    /* ── Subtitle ── */
+    .subtitle {
+      font-size: clamp(16px, 4.5vw, 22px);
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: clamp(24px, 6vw, 48px);
+      max-width: 480px;
+    }
+
+    /* ── Steps ── */
+    .steps {
+      list-style: none;
+      margin-bottom: clamp(28px, 7vw, 52px);
+    }
+
+    .steps li {
+      font-size: clamp(18px, 5vw, 28px);
+      font-weight: 800;
+      color: #1a1a1a;
+      line-height: 1.55;
+    }
+
+    /* ── CTA Button ── */
+    .btn-wrap {
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: clamp(17px, 4.5vw, 22px);
+      font-weight: 700;
+      padding: 14px 52px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Availability note ── */
+    .availability {
+      font-size: clamp(11px, 3vw, 13px);
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.4;
+    }
+
+    .availability span {
+      display: block;
+      font-weight: 400;
+    }
+
+    /* ── Mobile: keep button visible without scroll ── */
+    @media (max-height: 650px) {
+      body {
+        justify-content: flex-start;
+        padding-top: 16px;
+      }
+      .logo {
+        font-size: 44px;
+        margin-bottom: 10px;
+      }
+      .subtitle {
+        margin-bottom: 12px;
+        font-size: 15px;
+      }
+      .steps li {
+        font-size: 16px;
+        line-height: 1.4;
+      }
+      .steps {
+        margin-bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logo -->
+  <div class="logo">crumbl</div>
+
+  <!-- Headline -->
+  <p class="subtitle">Click Below to Claim Your $100 Gift Card</p>
+
+  <!-- Steps -->
+  <ol class="steps" aria-label="How to claim your gift card">
+    <li>1. Click the link below</li>
+    <li>2. Enter your email &amp; basic info</li>
+    <li>3. Complete the survey</li>
+    <li>4. Complete recommended deals</li>
+    <li>5. Receive your gift card</li>
+  </ol>
+
+  <!-- CTA -->
+  <div class="btn-wrap">
+    <a href="#" class="btn" role="button" onclick="handleSignUp(event)">Sign Up</a>
+  </div>
+
+  <!-- Availability -->
+  <p class="availability">
+    <strong>Available In:</strong>
+    <span>United States, United Kingdom, Australia, Canada</span>
+  </p>
+
+  <script>
+    function handleSignUp(e) {
+      e.preventDefault();
+      // Replace this URL with your actual sign-up / offer link
+      const signUpUrl = '#';
+      if (signUpUrl !== '#') {
+        window.location.href = signUpUrl;
+      } else {
+        alert('Sign-up link not yet configured. Replace the href in the <a> tag with your target URL.');
+      }
+    }
+  </script>
+</body>
+</html>
